@@ -2,6 +2,8 @@
 
 What2Watch is a web based app that allow users to search for a movie. The system can recommend related movies to the user by our algorithm.
 
+[Demo Link](http://165.227.183.89:5051)
+
 ## Overview
 
 The system consists of three parts: database where the data is stored, backend server that serve the data to the user, frontend interface that display the result to the user and accept the input from the user.
@@ -80,8 +82,21 @@ As described in the section, this query may search for movies by its name. The q
 
 ## API Documentation and Usage
 
-3) Documentation of the usage of the software including either documentation of usages of APIs or detailed instructions on how to install and run a software, whichever is applicable. 
+### Install Instruction
+
+1. Install the Neo4j server, and fill in the movie data
+2. Install NodeJs, YARN
+3. Install the dependencies of the server and the client, which can be done by running `yarn install` under the folder `client` and `server`
+4. Running the server by `babel src/server.js`
+5. Serve the static client by either running `yarn start` or building by `yarn build` then serving the static file by `http-serve`
+
+### API
+
+We used the GraphQL which are highly flexible. The Apollo provides a debugging web tool GraphiQL which can run the query and get the results from the database. You can access the tool by [http://165.227.183.89:5050/graphiql](http://165.227.183.89:5050/graphiql). The schema is defined as above.
+
+<img width="811" alt="wx20180511-213754 2x" src="https://user-images.githubusercontent.com/32994023/39952773-9af82360-5563-11e8-9415-49fd41729ba1.png">
 
 ## Contribution
 
-4) Brief description of contribution of each team member in case of a multi-person team. Note that if you are in a team, it is your responsibility to figure out how to contribute to your group project, so you will need to act proactively and in a timely manner if your group coordinator has not assigned a task to you.
+- Keren Wang (wkeren2): Database and Backend, Documentation
+- Yunwen Zhu (): Frontend Client, Video
