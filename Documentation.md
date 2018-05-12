@@ -53,6 +53,31 @@ Our recommendation algorithm is going to query specific movie by its id that is 
 
 ### Frontend Interface: React
 
+We used React to implement the frontend client. To use and connect the Apollo backend, we installed the Apollo client and configured it. To search the movie, we ran the following GraphQL query on the client side.
+
+```graphql
+query MovieListQuery($title: String!){
+    movies: moviesByTitle(subString: $title, first: 10) {
+        title
+        movieId
+        imdbRating
+        plot
+        poster
+        year
+        genres
+        similar {
+            movieId
+            poster
+            title
+        }
+    }
+}
+```
+
+As described in the section, this query may search for movies by its name. The query will return the basic information of the movie (e.g. title, rating, poster, year, genres) and the similar movies.
+
+<img width="814" alt="wx20180511-213053 2x" src="https://user-images.githubusercontent.com/32994023/39952708-9bbabade-5562-11e8-85e9-ceda0bd78cd1.png">
+
 ## API Documentation and Usage
 
 3) Documentation of the usage of the software including either documentation of usages of APIs or detailed instructions on how to install and run a software, whichever is applicable. 
