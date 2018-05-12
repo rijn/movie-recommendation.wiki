@@ -99,4 +99,4 @@ We used the GraphQL which are highly flexible. The Apollo provides a debugging w
 ## Contribution
 
 - Keren Wang (wkeren2): Database and Backend, Documentation
-- Yunwen Zhu (): Frontend Client, Video
+- Yunwen Zhu (yunwenz2): Frontend Client, Video
