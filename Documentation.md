@@ -16,9 +16,40 @@ We implemented the following functions:
 
 ### Database: Neo4j
 
-We used Neo4j as our database to store all the movies and their relationship.
+We used Neo4j as our database to store all the movies and their relationship. Neo4j is a graph based database that data is stored as vertices and their relationships are stored as edges, therefore, we can easily describe the movie by finding how it connects with other vertices such as genre vertex or actor vertex. Also, this data structure allows us find related movies easily. We are be able to fetch the distance between two movie vertices, and shorter and more path between two movies means that they are more similar.
 
 ### Backend Server: Apollo (GraphQL)
+
+To serve the data to the client, we have to implement a dynamic server. We chose GraphQL which supports flexible endpoint to feed these data. Apollo is a GraphQL library which is used commonly. It provides a driver plug-in that can connect with the application layer with the database. We simply added the driver and defined the schema as below.
+
+```
+type Movie {
+  movieId: ID!
+  title: String
+  year: Int
+  plot: String
+  poster: String
+  imdbRating: Float
+  genres: [String]
+  similar(first: Int=3, offset:Int=0): [Movie]
+}
+type Query {
+  moviesByTitle(subString: String!, first: Int=3, offset: Int=0): [Movie]
+}
+```
+
+We also developed two queries to help user easily get the related movies.
+
+```
+MATCH (m:Movie) WHERE m.movieId = $movieId
+MATCH (m)-[:IN_GENRE]->(g:Genre)<-[:IN_GENRE]-(movie:Movie)
+WITH m, movie, COUNT(*) AS genreOverlap
+MATCH (m)<-[:RATED]-(:User)-[:RATED]->(movie:Movie)
+WITH movie,genreOverlap, COUNT(*) AS userRatedScore
+RETURN movie ORDER BY (0.9 * genreOverlap) + (0.1 * userRatedScore)  DESC LIMIT 3
+```
+
+Our recommendation algorithm is going to query specific movie by its id that is provided by the user, then access all movies which have overlap genres with this movie, and calculate the similarity by a weighted sum of the number of genres overlapped and the score rating by the users. We truncated the results to top 3 and returned it back to the client.
 
 ### Frontend Interface: React
 
