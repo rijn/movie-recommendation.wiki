@@ -22,7 +22,7 @@ We used Neo4j as our database to store all the movies and their relationship. Ne
 
 To serve the data to the client, we have to implement a dynamic server. We chose GraphQL which supports flexible endpoint to feed these data. Apollo is a GraphQL library which is used commonly. It provides a driver plug-in that can connect with the application layer with the database. We simply added the driver and defined the schema as below.
 
-```
+```graphql
 type Movie {
   movieId: ID!
   title: String
@@ -40,7 +40,7 @@ type Query {
 
 We also developed two queries to help user easily get the related movies.
 
-```
+```graphql
 MATCH (m:Movie) WHERE m.movieId = $movieId
 MATCH (m)-[:IN_GENRE]->(g:Genre)<-[:IN_GENRE]-(movie:Movie)
 WITH m, movie, COUNT(*) AS genreOverlap
